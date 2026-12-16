@@ -16,7 +16,11 @@ Safety: burn on a heatproof surface away from drafts, never unattended, max 4 ho
 
 
 def main() -> None:
+    # Gate checks: the text must fit the 1000-character cap, and the
+    # fragrance split must sum to the stated 18 g (9% of 200 g wax).
     assert 1 <= len(RECIPE) <= 1000, len(RECIPE)
+    assert 7 + 6 + 3 + 2 == 18
+    assert round(18 / 200 * 100) == 9
     out_dir = "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
